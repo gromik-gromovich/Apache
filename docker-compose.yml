@@ -1,0 +1,11 @@
+version: "3.9"
+
+services:
+  apache:
+    build: .
+    container_name: apache22
+    ports:
+      - "8080:80"
+    volumes:
+      - ./public-html:/usr/local/apache2/htdocs:ro
+    restart: unless-stopped
